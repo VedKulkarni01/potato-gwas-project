@@ -1,0 +1,35 @@
+# R / RStudio
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# Data files (too large / sensitive)
+data/*.csv
+data/*.xlsx
+data/*.xls
+
+# Output files (reproducible)
+output/
+figures/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*~
+*.swp
+*.tmp
+
+# knitr / rmarkdown
+*_cache/
+*_files/
+*.html
+
+# Large binary files
+*.pdf
+*.tiff
+*.png
+*.jpg
