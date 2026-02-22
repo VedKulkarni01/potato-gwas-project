@@ -1,7 +1,7 @@
 # =============================================================================
 # Potato GWAS Interactive Dashboard
 # Optimizing GWAS to Map the Genetic Basis of Complex Traits in Crops
-# Author: Vedant Kulkarni | MS Bioinformatics, Northeastern University
+# Author: Vedant Kulkarni | MS Bioinformatics
 # =============================================================================
 
 library(shiny)
@@ -153,8 +153,8 @@ qtl_data <- expand.grid(
 # =============================================================================
 
 ui <- dashboardPage(
-  skin = "black",
-
+  skin = "blue",
+  
   dashboardHeader(
     title = span(
       icon("dna"), " Potato GWAS Dashboard",
@@ -162,7 +162,7 @@ ui <- dashboardPage(
     ),
     titleWidth = 320
   ),
-
+  
   dashboardSidebar(
     width = 280,
     sidebarMenu(
@@ -176,81 +176,91 @@ ui <- dashboardPage(
     ),
     hr(),
     div(
-      style = "padding: 10px 15px; color: #b8c7ce; font-size: 12px;",
+      style = "padding: 10px 15px; color: #718096; font-size: 12px;",
       p(icon("user"), " Vedant Kulkarni"),
-      p(icon("university"), " MS Bioinformatics"),
-      p(icon("building"), " Northeastern University"),
+      p(icon("graduation-cap"), " MS Bioinformatics"),
       p(icon("calendar"), " 2025")
     )
   ),
-
+  
   dashboardBody(
     tags$head(
       tags$style(HTML("
         /* Global styling */
-        .content-wrapper { background-color: #1a1a2e; }
-        .main-header .logo { background-color: #16213e !important; }
-        .main-header .navbar { background-color: #16213e !important; }
-        .main-sidebar { background-color: #0f3460 !important; }
-        .sidebar-menu > li > a { color: #e0e0e0 !important; }
-        .sidebar-menu > li.active > a { background-color: #e94560 !important; color: #fff !important; }
+        .content-wrapper { background-color: #edf2f7; }
+        .main-header .logo { background-color: #1e3a5f !important; color: #fff !important; }
+        .main-header .navbar { background-color: #2b6cb0 !important; }
+        .main-sidebar { background-color: #1e3a5f !important; }
+        .sidebar-menu > li > a { color: #bee3f8 !important; }
+        .sidebar-menu > li.active > a { background-color: #3182ce !important; color: #fff !important; }
+        .sidebar-menu > li:hover > a { background-color: #2c5282 !important; }
 
         /* Cards & boxes */
-        .box { background-color: #16213e; border: 1px solid #1a1a4e; border-top: 3px solid #e94560; }
-        .box-header { color: #e0e0e0; }
-        .box-body { color: #c0c0c0; }
-        .box-title { font-weight: 600; }
+        .box { background-color: #ffffff; border: 1px solid #e2e8f0; border-top: 3px solid #3182ce; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .box-header { color: #1e3a5f; }
+        .box-body { color: #2d3748; }
+        .box-title { font-weight: 600; color: #1e3a5f; }
         .small-box { border-radius: 8px; }
         .small-box .icon { font-size: 70px; top: 5px; }
 
         /* Info boxes */
-        .info-box { background: #16213e; border: 1px solid #1a1a4e; border-radius: 8px; }
-        .info-box-number { color: #e94560; font-size: 24px; }
-        .info-box-text { color: #e0e0e0; font-size: 13px; }
+        .info-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; }
+        .info-box-number { color: #2b6cb0; font-size: 24px; }
+        .info-box-text { color: #2d3748; font-size: 13px; }
 
         /* Value boxes */
-        .small-box { background: linear-gradient(135deg, #0f3460 0%, #16213e 100%) !important; }
-        .small-box h3 { color: #e94560; font-size: 32px; }
-        .small-box p { color: #e0e0e0; font-size: 14px; }
+        .small-box { background: linear-gradient(135deg, #2b6cb0 0%, #3182ce 100%) !important; }
+        .small-box h3 { color: #ffffff; font-size: 32px; }
+        .small-box p { color: #bee3f8; font-size: 14px; }
+        .small-box .icon { color: rgba(255,255,255,0.15); }
 
         /* Tab content */
-        .nav-tabs-custom > .tab-content { background: #16213e; color: #c0c0c0; }
-        .nav-tabs-custom > .nav-tabs > li.active > a { background-color: #16213e; color: #e94560; border-top: 3px solid #e94560; }
-        .nav-tabs-custom > .nav-tabs > li > a { color: #b0b0b0; }
+        .nav-tabs-custom > .tab-content { background: #ffffff; color: #2d3748; }
+        .nav-tabs-custom > .nav-tabs > li.active > a { background-color: #fff; color: #2b6cb0; border-top: 3px solid #3182ce; }
+        .nav-tabs-custom > .nav-tabs > li > a { color: #718096; }
 
         /* DataTables */
-        .dataTables_wrapper { color: #c0c0c0; }
-        table.dataTable { color: #c0c0c0 !important; }
-        table.dataTable thead th { color: #e0e0e0 !important; background: #0f3460 !important; }
-        table.dataTable tbody tr { background: #16213e !important; }
-        table.dataTable tbody tr:hover { background: #1a1a4e !important; }
+        .dataTables_wrapper { color: #2d3748; }
+        table.dataTable { color: #2d3748 !important; }
+        table.dataTable thead th { color: #fff !important; background: #2b6cb0 !important; }
+        table.dataTable tbody tr { background: #ffffff !important; }
+        table.dataTable tbody tr:hover { background: #ebf4ff !important; }
+        .dataTables_filter input { border: 1px solid #bee3f8 !important; border-radius: 4px; }
 
         /* Select inputs */
-        .selectize-input { background: #1a1a4e !important; color: #e0e0e0 !important; border: 1px solid #333 !important; }
-        .selectize-dropdown { background: #16213e !important; color: #e0e0e0 !important; }
-        .selectize-dropdown-content .option { color: #e0e0e0 !important; }
-        .selectize-dropdown-content .active { background: #e94560 !important; }
+        .selectize-input { background: #ffffff !important; color: #2d3748 !important; border: 1px solid #bee3f8 !important; }
+        .selectize-dropdown { background: #ffffff !important; color: #2d3748 !important; }
+        .selectize-dropdown-content .option { color: #2d3748 !important; }
+        .selectize-dropdown-content .active { background: #ebf4ff !important; color: #1e3a5f !important; }
 
         /* Slider */
-        .irs--shiny .irs-bar { background: #e94560; }
-        .irs--shiny .irs-handle { border-color: #e94560; }
+        .irs--shiny .irs-bar { background: #3182ce; }
+        .irs--shiny .irs-handle { border-color: #3182ce; }
 
         /* Custom classes */
-        .stat-highlight { color: #e94560; font-weight: 700; font-size: 28px; }
-        .pipeline-step { background: linear-gradient(135deg, #0f3460, #16213e); border-radius: 10px;
-                         padding: 20px; margin: 8px; border-left: 4px solid #e94560; }
-        .pipeline-step h4 { color: #e94560; margin-top: 0; }
-        .pipeline-step p { color: #b0b0b0; margin-bottom: 0; }
-        .overview-text { color: #c0c0c0; font-size: 15px; line-height: 1.7; }
-        .overview-text strong { color: #e94560; }
+        .stat-highlight { color: #2b6cb0; font-weight: 700; font-size: 28px; }
+        .pipeline-step { background: linear-gradient(135deg, #ebf4ff, #ffffff); border-radius: 10px;
+                         padding: 20px; margin: 8px; border-left: 4px solid #3182ce; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .pipeline-step h4 { color: #2b6cb0; margin-top: 0; }
+        .pipeline-step p { color: #4a5568; margin-bottom: 0; }
+        .overview-text { color: #2d3748; font-size: 15px; line-height: 1.7; }
+        .overview-text strong { color: #2b6cb0; }
 
-        /* Plotly dark theme fix */
+        /* Plotly theme fix */
         .js-plotly-plot .plotly .modebar { background: transparent !important; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #edf2f7; }
+        ::-webkit-scrollbar-thumb { background: #90cdf4; border-radius: 4px; }
+
+        /* HR line in sidebar */
+        .main-sidebar hr { border-color: #2c5282; }
       "))
     ),
-
+    
     tabItems(
-
+      
       # =====================================================================
       # TAB 1: PROJECT OVERVIEW
       # =====================================================================
@@ -268,7 +278,7 @@ ui <- dashboardPage(
             div(
               class = "overview-text",
               h3("Optimizing GWAS to Map the Genetic Basis of Complex Traits in Crops",
-                 style = "color: #e94560; margin-bottom: 20px;"),
+                 style = "color: #2b6cb0; margin-bottom: 20px;"),
               p("This project performs ", strong("Genome-Wide Association Studies (GWAS)"),
                 " on a diversity panel of ~282 tetraploid potato (", em("Solanum tuberosum"),
                 ") varieties using ", strong("~8,000 SNP markers"), " (Illumina Infinium array)."),
@@ -285,20 +295,20 @@ ui <- dashboardPage(
             title = "Analysis Pipeline", width = 12, solidHeader = TRUE, status = "primary",
             fluidRow(
               column(3, div(class = "pipeline-step",
-                h4(icon("filter"), " Step 1: Data QC"),
-                p("Filter SNPs (≥20% missing), calculate PIC values, handle phenotype NAs via replicate imputation.")
+                            h4(icon("filter"), " Step 1: Data QC"),
+                            p("Filter SNPs (≥20% missing), calculate PIC values, handle phenotype NAs via replicate imputation.")
               )),
               column(3, div(class = "pipeline-step",
-                h4(icon("calculator"), " Step 2: BLUEs"),
-                p("Mixed-effects models: Trait ~ Genotype + (1|System) + (1|Year). Model selection via LRT, AIC/BIC.")
+                            h4(icon("calculator"), " Step 2: BLUEs"),
+                            p("Mixed-effects models: Trait ~ Genotype + (1|System) + (1|Year). Model selection via LRT, AIC/BIC.")
               )),
               column(3, div(class = "pipeline-step",
-                h4(icon("diagram-project"), " Step 3: Pop. Structure"),
-                p("Three methods compared: PCA, DAPC (K=4 clusters), and STRUCTURE (K=3). Population covariates exported.")
+                            h4(icon("diagram-project"), " Step 3: Pop. Structure"),
+                            p("Three methods compared: PCA, DAPC (K=4 clusters), and STRUCTURE (K=3). Population covariates exported.")
               )),
               column(3, div(class = "pipeline-step",
-                h4(icon("magnifying-glass-chart"), " Step 4: GWAS"),
-                p("GWASpoly with 6 genetic models × 3 pop. structure methods × 5 traits. Bonferroni correction (α=0.05).")
+                            h4(icon("magnifying-glass-chart"), " Step 4: GWAS"),
+                            p("GWASpoly with 6 genetic models × 3 pop. structure methods × 5 traits. Bonferroni correction (α=0.05).")
               ))
             )
           )
@@ -307,19 +317,19 @@ ui <- dashboardPage(
           box(
             title = "Key Findings", width = 12, solidHeader = TRUE, status = "primary",
             div(class = "overview-text",
-              p(icon("check-circle", style = "color: #4CAF50;"),
-                " 6 significant SNPs identified for Yield on ", strong("chromosomes 6 and 7")),
-              p(icon("check-circle", style = "color: #4CAF50;"),
-                " Results consistent across all three population structure correction methods (PCA, DAPC, STRUCTURE)"),
-              p(icon("check-circle", style = "color: #4CAF50;"),
-                " General model showed the most significant associations in the DAPC-corrected analysis"),
-              p(icon("check-circle", style = "color: #4CAF50;"),
-                " DAPC identified 4 genetic clusters in the potato diversity panel with optimized PC retention (n=5)")
+                p(icon("check-circle", style = "color: #3182ce;"),
+                  " 6 significant SNPs identified for Yield on ", strong("chromosomes 6 and 7")),
+                p(icon("check-circle", style = "color: #3182ce;"),
+                  " Results consistent across all three population structure correction methods (PCA, DAPC, STRUCTURE)"),
+                p(icon("check-circle", style = "color: #3182ce;"),
+                  " General model showed the most significant associations in the DAPC-corrected analysis"),
+                p(icon("check-circle", style = "color: #3182ce;"),
+                  " DAPC identified 4 genetic clusters in the potato diversity panel with optimized PC retention (n=5)")
             )
           )
         )
       ),
-
+      
       # =====================================================================
       # TAB 2: PHENOTYPE EXPLORER
       # =====================================================================
@@ -329,24 +339,24 @@ ui <- dashboardPage(
           box(
             title = "Controls", width = 3, solidHeader = TRUE, status = "primary",
             selectInput("pheno_trait", "Select Trait:",
-              choices = c("Yield (kg)" = "yield_kg",
-                          "Max Height (m)" = "Max_Max_height_m",
-                          "Average Height (m)" = "Max_Ave_height_m",
-                          "Canopy Area (m²)" = "Max_area_plant_m2",
-                          "Canopy Volume (m³)" = "Max_volume_plant_m3")),
+                        choices = c("Yield (kg)" = "yield_kg",
+                                    "Max Height (m)" = "Max_Max_height_m",
+                                    "Average Height (m)" = "Max_Ave_height_m",
+                                    "Canopy Area (m²)" = "Max_area_plant_m2",
+                                    "Canopy Volume (m³)" = "Max_volume_plant_m3")),
             hr(),
             selectInput("pheno_trait_x", "Trait Correlation X:",
-              choices = c("Yield (kg)" = "yield_kg",
-                          "Max Height (m)" = "Max_Max_height_m",
-                          "Average Height (m)" = "Max_Ave_height_m",
-                          "Canopy Area (m²)" = "Max_area_plant_m2",
-                          "Canopy Volume (m³)" = "Max_volume_plant_m3")),
+                        choices = c("Yield (kg)" = "yield_kg",
+                                    "Max Height (m)" = "Max_Max_height_m",
+                                    "Average Height (m)" = "Max_Ave_height_m",
+                                    "Canopy Area (m²)" = "Max_area_plant_m2",
+                                    "Canopy Volume (m³)" = "Max_volume_plant_m3")),
             selectInput("pheno_trait_y", "Trait Correlation Y:",
-              choices = c("Max Height (m)" = "Max_Max_height_m",
-                          "Yield (kg)" = "yield_kg",
-                          "Average Height (m)" = "Max_Ave_height_m",
-                          "Canopy Area (m²)" = "Max_area_plant_m2",
-                          "Canopy Volume (m³)" = "Max_volume_plant_m3")),
+                        choices = c("Max Height (m)" = "Max_Max_height_m",
+                                    "Yield (kg)" = "yield_kg",
+                                    "Average Height (m)" = "Max_Ave_height_m",
+                                    "Canopy Area (m²)" = "Max_area_plant_m2",
+                                    "Canopy Volume (m³)" = "Max_volume_plant_m3")),
             hr(),
             sliderInput("n_top_bottom", "Top/Bottom N varieties:", min = 3, max = 15, value = 5)
           ),
@@ -371,7 +381,7 @@ ui <- dashboardPage(
               plotlyOutput("corr_heatmap", height = "400px"))
         )
       ),
-
+      
       # =====================================================================
       # TAB 3: POPULATION STRUCTURE
       # =====================================================================
@@ -399,7 +409,7 @@ ui <- dashboardPage(
               plotlyOutput("membership_bar", height = "350px"))
         )
       ),
-
+      
       # =====================================================================
       # TAB 4: GWAS RESULTS
       # =====================================================================
@@ -409,10 +419,10 @@ ui <- dashboardPage(
           box(
             title = "GWAS Controls", width = 3, solidHeader = TRUE, status = "primary",
             selectInput("gwas_method", "Population Structure Method:",
-              choices = c("PCA", "DAPC", "STRUCTURE"), selected = "DAPC"),
+                        choices = c("PCA", "DAPC", "STRUCTURE"), selected = "DAPC"),
             selectInput("gwas_model", "Genetic Model:",
-              choices = c("additive", "general", "1-dom-alt", "1-dom-ref", "2-dom-alt", "2-dom-ref"),
-              selected = "general"),
+                        choices = c("additive", "general", "1-dom-alt", "1-dom-ref", "2-dom-alt", "2-dom-ref"),
+                        selected = "general"),
             hr(),
             checkboxInput("show_threshold", "Show Bonferroni Threshold", value = TRUE),
             checkboxInput("highlight_sig", "Highlight Significant SNPs", value = TRUE),
@@ -434,7 +444,7 @@ ui <- dashboardPage(
               plotlyOutput("method_comparison", height = "300px"))
         )
       ),
-
+      
       # =====================================================================
       # TAB 5: SIGNIFICANT SNPs
       # =====================================================================
@@ -460,12 +470,12 @@ ui <- dashboardPage(
             title = "QTL Boxplots (Genotype vs Yield)", width = 12,
             solidHeader = TRUE, status = "primary",
             selectInput("qtl_snp", "Select SNP:",
-              choices = sig_snp_names, width = "300px"),
+                        choices = sig_snp_names, width = "300px"),
             plotlyOutput("qtl_boxplot", height = "400px")
           )
         )
       ),
-
+      
       # =====================================================================
       # TAB 6: METHODS SUMMARY
       # =====================================================================
@@ -476,14 +486,14 @@ ui <- dashboardPage(
             title = "Detailed Methods", width = 12, solidHeader = TRUE, status = "primary",
             div(
               class = "overview-text",
-              h3("1. Data & Study Design", style = "color: #e94560;"),
+              h3("1. Data & Study Design", style = "color: #2b6cb0;"),
               p("A diversity panel of ", strong("282 tetraploid potato varieties"),
                 " was phenotyped across 3 years (2016-2018) at Nafferton Farm, Newcastle University,
                  under two cultivation systems (Organic and Conventional), with 2 replicates each.
                  Genotyping was performed using the ", strong("Illumina Infinium 8K SNP array"),
                 " (Sharma et al., 2018)."),
-
-              h3("2. Phenotype Preprocessing", style = "color: #e94560;"),
+              
+              h3("2. Phenotype Preprocessing", style = "color: #2b6cb0;"),
               p("Five traits were selected: Yield (kg), Max Max Height (m), Max Average Height (m),
                  Canopy Area (m²), and Canopy Volume (m³). Yield was measured in all 3 years;
                  canopy traits only in 2017-2018 (UAV-derived). Missing values were imputed using
@@ -491,13 +501,13 @@ ui <- dashboardPage(
                 " were calculated using lme4 mixed-effects models with Genotype as fixed effect
                  and System + Year as random effects. Model selection was validated with
                  log-likelihood ratio tests, AIC, and BIC."),
-
-              h3("3. Genotype QC & Filtering", style = "color: #e94560;"),
+              
+              h3("3. Genotype QC & Filtering", style = "color: #2b6cb0;"),
               p("SNPs with ≥20% missing data were removed (consistent with Sharma et al., 2018).
                  For DAPC and STRUCTURE comparison, a ", strong("PIC (Polymorphism Information Content) > 0.4"),
                 " filter was applied to reduce computational demands while retaining informative markers."),
-
-              h3("4. Population Structure Analysis", style = "color: #e94560;"),
+              
+              h3("4. Population Structure Analysis", style = "color: #2b6cb0;"),
               p(strong("PCA:"), " Performed using glPca() from the adegenet package on the genlight object.
                  Scree plot analysis identified the elbow at 4 PCs; 5 PCs retained for GWAS."),
               p(strong("DAPC:"), " K-means clustering (K=4 based on BIC) followed by DAPC with
@@ -506,21 +516,21 @@ ui <- dashboardPage(
                  (compromise). 3 discriminant functions retained."),
               p(strong("STRUCTURE:"), " External analysis with K=3 using the STRUCTURE software.
                  Q-matrix (membership probabilities) imported for GWAS correction."),
-
-              h3("5. GWAS with GWASpoly", style = "color: #e94560;"),
+              
+              h3("5. GWAS with GWASpoly", style = "color: #2b6cb0;"),
               p("GWASpoly was used for tetraploid-aware GWAS with 6 genetic models:
                  additive, general, 1-dom-alt, 1-dom-ref, 2-dom-alt, and 2-dom-ref.
                  Each trait was analyzed with all three population structure corrections.
                  Kinship (K) matrix was computed internally. Significance determined by
                  ", strong("Bonferroni correction (α = 0.05)"), "."),
-
-              h3("6. Post-GWAS Analysis", style = "color: #e94560;"),
+              
+              h3("6. Post-GWAS Analysis", style = "color: #2b6cb0;"),
               p("Significant SNPs were compiled into effect tables. QTL boxplots were generated
                  for significant markers showing genotype-phenotype relationships across the
                  5 tetraploid dosage classes (AAAA, AAAB, AABB, ABBB, BBBB).
                  Chromosome-specific QQ plots were generated for chromosomes with significant hits."),
-
-              h3("Software & Packages", style = "color: #e94560;"),
+              
+              h3("Software & Packages", style = "color: #2b6cb0;"),
               p("R v4.x | GWASpoly | adegenet | lme4 | tidyverse | ggplot2 | ggpubr | STRUCTURE")
             )
           )
@@ -536,80 +546,80 @@ ui <- dashboardPage(
 # =============================================================================
 
 server <- function(input, output, session) {
-
-  # Custom dark plotly theme
+  
+  # Custom light blue plotly theme
   dark_layout <- function(p, ...) {
     p %>% layout(
-      paper_bgcolor = "rgba(0,0,0,0)",
-      plot_bgcolor = "rgba(22,33,62,0.8)",
-      font = list(color = "#c0c0c0"),
-      xaxis = list(gridcolor = "rgba(255,255,255,0.1)", zerolinecolor = "rgba(255,255,255,0.2)"),
-      yaxis = list(gridcolor = "rgba(255,255,255,0.1)", zerolinecolor = "rgba(255,255,255,0.2)"),
+      paper_bgcolor = "rgba(255,255,255,0)",
+      plot_bgcolor = "rgba(237,242,247,0.5)",
+      font = list(color = "#2d3748"),
+      xaxis = list(gridcolor = "rgba(0,0,0,0.07)", zerolinecolor = "rgba(0,0,0,0.12)"),
+      yaxis = list(gridcolor = "rgba(0,0,0,0.07)", zerolinecolor = "rgba(0,0,0,0.12)"),
       ...
     )
   }
-
+  
   # ----- PHENOTYPE TAB -----
-
+  
   output$blues_histogram <- renderPlotly({
     trait <- input$pheno_trait
     trait_label <- names(which(c("yield_kg" = "Yield (kg)", "Max_Max_height_m" = "Max Height (m)",
-      "Max_Ave_height_m" = "Average Height (m)", "Max_area_plant_m2" = "Canopy Area (m²)",
-      "Max_volume_plant_m3" = "Canopy Volume (m³)") == trait))
+                                 "Max_Ave_height_m" = "Average Height (m)", "Max_area_plant_m2" = "Canopy Area (m²)",
+                                 "Max_volume_plant_m3" = "Canopy Volume (m³)") == trait))
     if (length(trait_label) == 0) trait_label <- trait
-
+    
     plot_ly(blues_data, x = ~get(trait), type = "histogram",
-            marker = list(color = "#e94560", line = list(color = "#fff", width = 0.5)),
+            marker = list(color = "#3182ce", line = list(color = "#2b6cb0", width = 0.5)),
             nbinsx = 30) %>%
       dark_layout(xaxis = list(title = trait_label), yaxis = list(title = "Count"),
                   title = list(text = paste("BLUEs Distribution:", trait_label), font = list(size = 14)))
   })
-
+  
   output$trait_correlation <- renderPlotly({
     plot_ly(blues_data, x = ~get(input$pheno_trait_x), y = ~get(input$pheno_trait_y),
             type = "scatter", mode = "markers",
-            marker = list(color = "#1E88E5", size = 5, opacity = 0.6),
+            marker = list(color = "#4299e1", size = 5, opacity = 0.6),
             text = ~ID, hoverinfo = "text+x+y") %>%
       dark_layout(xaxis = list(title = input$pheno_trait_x),
                   yaxis = list(title = input$pheno_trait_y),
                   title = list(text = "Trait Correlation", font = list(size = 14)))
   })
-
+  
   output$top_varieties <- renderPlotly({
     n <- input$n_top_bottom
     trait <- input$pheno_trait
     top <- blues_data %>% arrange(desc(!!sym(trait))) %>% head(n)
     plot_ly(top, x = ~reorder(ID, get(trait)), y = ~get(trait), type = "bar",
-            marker = list(color = "#4CAF50")) %>%
+            marker = list(color = "#2b6cb0")) %>%
       dark_layout(xaxis = list(title = "", tickangle = -45),
                   yaxis = list(title = trait),
                   title = list(text = paste("Top", n, "Varieties"), font = list(size = 14)))
   })
-
+  
   output$bottom_varieties <- renderPlotly({
     n <- input$n_top_bottom
     trait <- input$pheno_trait
     bottom <- blues_data %>% arrange(!!sym(trait)) %>% head(n)
     plot_ly(bottom, x = ~reorder(ID, -get(trait)), y = ~get(trait), type = "bar",
-            marker = list(color = "#FF9800")) %>%
+            marker = list(color = "#90cdf4")) %>%
       dark_layout(xaxis = list(title = "", tickangle = -45),
                   yaxis = list(title = trait),
                   title = list(text = paste("Bottom", n, "Varieties"), font = list(size = 14)))
   })
-
+  
   output$corr_heatmap <- renderPlotly({
     trait_cols <- c("yield_kg", "Max_Max_height_m", "Max_Ave_height_m",
                     "Max_area_plant_m2", "Max_volume_plant_m3")
     trait_labels <- c("Yield", "Max Height", "Avg Height", "Area", "Volume")
     cor_mat <- cor(blues_data[, trait_cols], use = "complete.obs")
     plot_ly(x = trait_labels, y = trait_labels, z = cor_mat, type = "heatmap",
-            colorscale = list(c(0, "#0f3460"), c(0.5, "#16213e"), c(1, "#e94560")),
+            colorscale = list(c(0, "#bee3f8"), c(0.5, "#4299e1"), c(1, "#1e3a5f")),
             text = round(cor_mat, 3), hoverinfo = "text") %>%
       dark_layout(title = list(text = "Trait Correlation Matrix (BLUEs)", font = list(size = 14)))
   })
-
+  
   # ----- POPULATION STRUCTURE TAB -----
-
+  
   output$pca_scatter <- renderPlotly({
     pc_x <- input$pc_x
     pc_y <- input$pc_y
@@ -623,33 +633,33 @@ server <- function(input, output, session) {
                     title = list(text = paste(pc_x, "vs", pc_y), font = list(size = 14)))
     } else {
       plot_ly(df, x = ~get(pc_x), y = ~get(pc_y), type = "scatter", mode = "markers",
-              marker = list(size = 7, color = "#e94560", opacity = 0.6), text = ~ID) %>%
+              marker = list(size = 7, color = "#3182ce", opacity = 0.6), text = ~ID) %>%
         dark_layout(xaxis = list(title = pc_x), yaxis = list(title = pc_y),
                     title = list(text = paste(pc_x, "vs", pc_y), font = list(size = 14)))
     }
   })
-
+  
   output$scree_plot <- renderPlotly({
     plot_ly(pca_eigenvalues, x = ~PC, y = ~Eigenvalue, type = "scatter", mode = "lines+markers",
-            line = list(color = "#e94560"), marker = list(color = "#e94560", size = 8),
+            line = list(color = "#2b6cb0"), marker = list(color = "#2b6cb0", size = 8),
             name = "Eigenvalue") %>%
       add_trace(y = ~Cum_Pct / max(Cum_Pct) * max(Eigenvalue), name = "Cumulative %",
-                line = list(color = "#1E88E5", dash = "dash"),
-                marker = list(color = "#1E88E5", size = 5)) %>%
+                line = list(color = "#90cdf4", dash = "dash"),
+                marker = list(color = "#90cdf4", size = 5)) %>%
       dark_layout(xaxis = list(title = "Principal Component"),
                   yaxis = list(title = "Eigenvalue"),
                   title = list(text = "PCA Scree Plot", font = list(size = 14)))
   })
-
+  
   output$cluster_pie <- renderPlotly({
     counts <- dapc_membership %>% count(Cluster)
     colors <- c("#D81B60", "#1E88E5", "#FFC107", "#004D40")
     plot_ly(counts, labels = ~paste("Cluster", Cluster), values = ~n, type = "pie",
             marker = list(colors = colors),
-            textinfo = "label+percent", textfont = list(color = "#fff")) %>%
+            textinfo = "label+percent", textfont = list(color = "#333")) %>%
       dark_layout(title = list(text = "DAPC Cluster Distribution", font = list(size = 14)))
   })
-
+  
   output$membership_bar <- renderPlotly({
     long_df <- dapc_membership %>%
       arrange(Cluster, ID) %>%
@@ -663,54 +673,54 @@ server <- function(input, output, session) {
                   yaxis = list(title = "Membership Probability"),
                   title = list(text = "DAPC Membership Probabilities", font = list(size = 14)))
   })
-
+  
   # ----- GWAS TAB -----
-
+  
   gwas_filtered <- reactive({
     gwas_all %>%
       filter(Method == input$gwas_method, Model == input$gwas_model)
   })
-
+  
   output$manhattan_plot <- renderPlotly({
     df <- gwas_filtered()
     df <- df %>%
       arrange(Chromosome, Position) %>%
       mutate(index = row_number())
-
+    
     chr_centers <- df %>% group_by(Chromosome) %>%
       summarise(center = mean(index), .groups = "drop")
-
+    
     bonf <- -log10(0.05 / n_snps)
-
-    chr_colors <- rep(c("#1E88E5", "#0f3460"), length.out = 12)
-
+    
+    chr_colors <- rep(c("#2b6cb0", "#90cdf4"), length.out = 12)
+    
     p <- plot_ly()
-
+    
     for (chr in sort(unique(df$Chromosome))) {
       chr_df <- df %>% filter(Chromosome == chr)
       color <- chr_colors[chr]
       if (input$highlight_sig) {
-        chr_df$color <- ifelse(chr_df$Significant, "#e94560", color)
+        chr_df$color <- ifelse(chr_df$Significant, "#d62828", color)
         chr_df$size <- ifelse(chr_df$Significant, 8, 4)
       } else {
         chr_df$color <- color
         chr_df$size <- 4
       }
       p <- p %>% add_trace(data = chr_df, x = ~index, y = ~Score,
-                            type = "scatter", mode = "markers",
-                            marker = list(color = ~color, size = ~size, opacity = 0.7),
-                            text = ~paste("SNP:", SNP, "<br>Chr:", Chromosome,
-                                          "<br>Pos:", Position, "<br>Score:", round(Score, 3)),
-                            hoverinfo = "text", showlegend = FALSE)
+                           type = "scatter", mode = "markers",
+                           marker = list(color = ~color, size = ~size, opacity = 0.7),
+                           text = ~paste("SNP:", SNP, "<br>Chr:", Chromosome,
+                                         "<br>Pos:", Position, "<br>Score:", round(Score, 3)),
+                           hoverinfo = "text", showlegend = FALSE)
     }
-
+    
     if (input$show_threshold) {
       p <- p %>% add_trace(x = c(min(df$index), max(df$index)), y = c(bonf, bonf),
-                            type = "scatter", mode = "lines",
-                            line = list(color = "#FF5722", dash = "dash", width = 2),
-                            showlegend = FALSE)
+                           type = "scatter", mode = "lines",
+                           line = list(color = "#d62828", dash = "dash", width = 2),
+                           showlegend = FALSE)
     }
-
+    
     p %>% dark_layout(
       xaxis = list(title = "Chromosome",
                    tickvals = chr_centers$center, ticktext = chr_centers$Chromosome),
@@ -719,18 +729,18 @@ server <- function(input, output, session) {
                    font = list(size = 14))
     )
   })
-
+  
   output$qq_plot <- renderPlotly({
     df <- gwas_filtered()
     observed <- sort(df$Score, decreasing = TRUE)
     n <- length(observed)
     expected <- -log10(ppoints(n))
     expected <- sort(expected, decreasing = TRUE)
-
+    
     qq_df <- data.frame(Expected = expected, Observed = observed)
-
+    
     plot_ly(qq_df, x = ~Expected, y = ~Observed, type = "scatter", mode = "markers",
-            marker = list(color = "#e94560", size = 3, opacity = 0.5)) %>%
+            marker = list(color = "#3182ce", size = 3, opacity = 0.5)) %>%
       add_trace(x = c(0, max(expected)), y = c(0, max(expected)),
                 type = "scatter", mode = "lines",
                 line = list(color = "#888", dash = "dash"), showlegend = FALSE) %>%
@@ -739,15 +749,15 @@ server <- function(input, output, session) {
                   title = list(text = paste("QQ Plot |", input$gwas_method, "|", input$gwas_model),
                                font = list(size = 14)))
   })
-
+  
   output$method_comparison <- renderPlotly({
     comparison <- gwas_all %>%
       filter(Significant == TRUE) %>%
       group_by(Method, Model) %>%
       summarise(Count = n_distinct(SNP), .groups = "drop")
-
-    colors <- c("PCA" = "#D81B60", "DAPC" = "#1E88E5", "STRUCTURE" = "#FFC107")
-
+    
+    colors <- c("PCA" = "#1e3a5f", "DAPC" = "#3182ce", "STRUCTURE" = "#90cdf4")
+    
     plot_ly(comparison, x = ~Model, y = ~Count, color = ~Method,
             colors = colors, type = "bar") %>%
       layout(barmode = "dodge") %>%
@@ -755,33 +765,33 @@ server <- function(input, output, session) {
                   yaxis = list(title = "# Significant SNPs"),
                   title = list(text = "Significant SNPs by Method & Model", font = list(size = 14)))
   })
-
+  
   # ----- SIGNIFICANT SNPs TAB -----
-
+  
   output$sig_table <- renderDT({
     sig_display <- sig_snps %>%
       select(SNP, Chromosome, Position, Model, Method, Score, Effect) %>%
       mutate(Score = round(Score, 3), Effect = round(Effect, 4)) %>%
       arrange(Chromosome, Position)
-
+    
     datatable(sig_display, options = list(
       pageLength = 15,
       dom = 'fltip',
       initComplete = JS("function(settings, json) {",
-        "$(this.api().table().header()).css({'background-color': '#0f3460', 'color': '#e0e0e0'});",
-        "$(this.api().table().body()).css({'background-color': '#16213e', 'color': '#c0c0c0'});",
-        "}")
+                        "$(this.api().table().header()).css({'background-color': '#2b6cb0', 'color': '#ffffff'});",
+                        "$(this.api().table().body()).css({'background-color': '#ffffff', 'color': '#333333'});",
+                        "}")
     ), filter = "top", rownames = FALSE)
   })
-
+  
   output$qtl_boxplot <- renderPlotly({
     snp <- input$qtl_snp
     df <- qtl_data %>% filter(SNP == snp)
-
+    
     plot_ly(df, x = ~Genotype, y = ~Yield, type = "box",
-            marker = list(color = "#e94560"),
-            line = list(color = "#e94560"),
-            fillcolor = "rgba(233,69,96,0.3)") %>%
+            marker = list(color = "#2b6cb0"),
+            line = list(color = "#2b6cb0"),
+            fillcolor = "rgba(64,145,108,0.3)") %>%
       dark_layout(
         xaxis = list(title = paste("Genotype for", snp)),
         yaxis = list(title = "Yield (kg)"),
