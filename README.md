@@ -1,5 +1,5 @@
-# 🥔 Optimizing GWAS for Complex Traits in Tetraploid Potato
-
+#  Optimizing GWAS for Complex Traits in Tetraploid Potato
+## 🔗 [View Live Dashboard →](https://019c8308-d2d3-b067-f69f-5b6243818956.share.connect.posit.cloud/)
 [![R](https://img.shields.io/badge/R-%3E%3D4.0-blue.svg)](https://www.r-project.org/)
 [![GWASpoly](https://img.shields.io/badge/GWASpoly-Tetraploid%20GWAS-green.svg)](https://github.com/jendelman/GWASpoly)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
