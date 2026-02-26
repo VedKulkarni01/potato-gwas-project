@@ -1,7 +1,5 @@
 # Data Directory
 
-This directory should contain the following input files (not tracked by Git due to size/privacy):
-
 | File | Description |
 |------|-------------|
 | `Alldata2016-2018 3sd NA_FINAL_NO_ISSUES.csv` | Raw phenotype data (282 varieties × 3 years × 2 systems × 2 reps) |
