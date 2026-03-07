@@ -130,9 +130,10 @@ Significant SNPs were consistently identified across all three population struct
 
 ---
 
-## 👤 Author
+## 👤 Authors
 
 **Vedant Kulkarni**  
+**Atharv Yeole**
 MS Bioinformatics — Northeastern University  
 Project Date: 2025
 
